@@ -1,0 +1,36 @@
+DSA_Notes.txt
+Level 1 — Simple Moving Average (SMA) Crossover Engine
+
+1) What DSA concept is used?
+Sliding Window (Rolling Window)
+
+2) What is a “sliding window”?
+A sliding window is a fixed-size view into a sequence (like prices).
+Instead of re-computing a sum/average from scratch every time, you reuse work:
+- Add the newest value entering the window
+- Remove the oldest value leaving the window
+
+In real code, Python/pandas often hides this complexity, but the idea is the same.
+
+3) Why does it matter in quant?
+Most indicators (SMA, RSI, ATR, rolling volatility) are rolling-window calculations.
+If you compute rolling stats naively, it can be slow for long histories or many symbols.
+Sliding-window thinking helps you:
+- Write faster code
+- Understand what rolling indicators really do
+- Debug indicator behavior near the start of the series
+
+4) How it appears in this model
+We compute:
+- SMA_short over N_short days
+- SMA_long over N_long days
+
+Each SMA is a rolling average of the last N prices.
+Conceptually, that is a sliding window over the Close price series.
+
+5) Mental model (very simple)
+If N=3 and closes are [10, 11, 12, 13]:
+window1: [10,11,12] -> avg=11
+window2: [11,12,13] -> avg=12
+
+The window “slides” forward by 1 step.

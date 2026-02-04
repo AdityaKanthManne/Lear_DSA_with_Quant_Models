@@ -1,0 +1,73 @@
+Code_Notes.txt
+Level 1 — Simple Moving Average (SMA) Crossover Engine
+
+Goal:
+Data → Features → Signal → Backtest → Metrics → Exports
+
+FILES
+- config.json: symbols and SMA parameters
+- run.py: main script
+- outputs/: generated CSVs and charts
+
+DATA FLOW (step-by-step)
+1) Load config
+   - symbols: e.g., ["SPY", "BTC-USD"]
+   - short_window, long_window
+   - start date and optional transaction cost (bps)
+
+2) Pull price data
+   - Use yfinance to download OHLCV
+   - Keep the Close column (and dates)
+
+3) Build features
+   - Compute SMA_short = rolling mean(Close, short_window)
+   - Compute SMA_long  = rolling mean(Close, long_window)
+
+4) Create trading signal
+   - If SMA_short > SMA_long → signal = 1 (long)
+   - Else → signal = 0 (flat)
+
+   We also compute a “cross” event:
+   - A buy happens when signal changes 0 → 1
+   - A sell happens when signal changes 1 → 0
+
+5) Backtest logic (simple)
+   - Compute daily returns: ret = Close.pct_change()
+   - Strategy return = signal.shift(1) * ret
+     (shift(1) means you trade the next day after the signal is known)
+
+   Transaction cost (optional):
+   - When position changes, apply cost in bps
+   - This makes results more realistic
+
+6) Metrics
+   - CAGR (annualized growth)
+   - Volatility (annualized)
+   - Sharpe (simple, risk-free assumed 0 for Level 1)
+   - Max Drawdown
+   - Win rate on trade-level outcomes (basic)
+
+7) Exports
+   - outputs/signals.csv: date, close, SMAs, signal
+   - outputs/trades.csv: trade entries/exits (simplified)
+   - outputs/metrics.csv: summary metrics
+   - outputs/equity_curve.png: chart for quick inspection
+
+HOW TO RUN
+1) Install dependencies:
+   pip install pandas numpy matplotlib yfinance
+
+2) Run:
+   python run.py
+
+WHAT TO CHANGE
+- config.json:
+  - symbols
+  - short_window / long_window
+  - start date
+  - cost_bps (set 0 to ignore costs)
+
+COMMON BEGINNER PITFALLS
+- Not shifting the signal → lookahead bias
+- Using too short history → SMAs unstable
+- Ignoring transaction costs → overly optimistic results
