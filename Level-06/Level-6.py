@@ -47,7 +47,7 @@ class RealTimeAnalytics:
 def process_stream(ticker="AAPL", window=20, period="1y"):
     data = yf.download(ticker, period=period, interval="1d", auto_adjust=True, progress=False)
     if data.empty:
-        raise SystemExit("No data returned.")
+        raise SystemExit("No data has returned.")
     prices = data["Close"]
 
     stream = RealTimeAnalytics(window)
