@@ -5,7 +5,7 @@ You’ll get deep **theory**, a concrete **problem**, full **Python (single runn
 
 # Step 10 — Implied Volatility Surface (Strike × Maturity)
 
-## Theory (crash course)
+## Theory
 
 * **Implied Volatility (IV):** the volatility σ that makes the Black–Scholes price match the market option price. Markets quote vol; prices are derived.
 * **Smile/Skew:** IV varies with strike (moneyness) — usually **downward sloping for calls** in equities (left-skew).
