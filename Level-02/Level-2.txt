@@ -3,7 +3,7 @@ Like before, I’ll give you: **(1) deep theory**, **(2) a concrete problem**, *
 
 ---
 
-# Step 2 — Strings + Option Moneyness
+# Step 2 Strings + Option Moneyness
 
 ## Theory (comprehensive, max detail)
 
